@@ -1,0 +1,27 @@
+package com.RuleEngine.drools.rules
+
+import com.RuleEngine.drools.Order
+
+
+rule "HDFC"
+    when OrderObject : Order(cardType == "HDFC" && price > 10000);
+    then
+    OrderObject.setDiscount(10);
+    end;
+
+
+
+rule "ICICI"
+    when OrderObject : Order(cardType == "ICICI" && price > 15000);
+    then
+    OrderObject.setDiscount(8);
+    end;
+
+
+
+rule "SBI"
+    when OrderObject : Order(cardType == "SBI" && price > 18000);
+    then
+    OrderObject.setDiscount(15);
+    end;
+
